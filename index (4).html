@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SIAP-DUKCAPIL | Absensi & Kebersihan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#132630;
+    --ink-soft:#4a5a62;
+    --navy:#0F3A4C;
+    --navy-deep:#0A2836;
+    --paper:#FFFFFF;
+    --panel:#F1F3F1;
+    --line:#DADFDD;
+    --gold:#C08A2E;
+    --teal:#2E6E5E;
+    --ok:#2F7D5A;
+    --warn:#C08A2E;
+    --info:#5B7A99;
+    --radius:6px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    color:var(--navy-deep);
+  }
+  a{color:inherit;}
+
+  /* ---------- Header ---------- */
+  header.site-header{
+    background:var(--navy);
+    color:#fff;
+  }
+  .header-inner{
+    max-width:1120px;
+    margin:0 auto;
+    padding:36px 24px 28px;
+  }
+  .agency-label{
+    font-size:13px;
+    letter-spacing:0.02em;
+    color:#BFD4DC;
+    margin-bottom:10px;
+  }
+  .header-inner h1{
+    color:#fff;
+    font-size:clamp(28px, 4vw, 40px);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .header-inner p.tagline{
+    margin:10px 0 0;
+    max-width:60ch;
+    color:#D9E4E8;
+    font-size:15.5px;
+  }
+
+  .contact-strip{
+    background:var(--navy-deep);
+    color:#CFE0E6;
+    font-size:14px;
+  }
+  .contact-strip-inner{
+    max-width:1120px;
+    margin:0 auto;
+    padding:11px 24px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 28px;
+  }
+  .contact-strip-inner span{display:inline-flex; align-items:center; gap:7px;}
+
+  /* ---------- Tabs ---------- */
+  nav.tabs{
+    border-bottom:1px solid var(--line);
+    background:var(--paper);
+    position:sticky;
+    top:0;
+    z-index:20;
+  }
+  .tabs-inner{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 24px;
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+  }
+  .tab-btn{
+    appearance:none;
+    background:none;
+    border:none;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:15px;
+    font-weight:500;
+    color:var(--ink-soft);
+    padding:16px 6px;
+    margin-right:26px;
+    cursor:pointer;
+    border-bottom:2.5px solid transparent;
+    white-space:nowrap;
+  }
+  .tab-btn.active{
+    color:var(--navy-deep);
+    border-bottom-color:var(--gold);
+  }
+  .tab-btn:hover{ color:var(--navy-deep); }
+
+  main{
+    max-width:1120px;
+    margin:0 auto;
+    padding:36px 24px 64px;
+  }
+  section.view{display:none;}
+  section.view.active{display:block;}
+
+  .section-head{
+    margin-bottom:22px;
+  }
+  .section-head h2{
+    font-size:23px;
+    font-weight:600;
+  }
+  .section-head p{
+    margin:6px 0 0;
+    color:var(--ink-soft);
+    font-size:14.5px;
+    max-width:64ch;
+  }
+
+  .grid-2{
+    display:grid;
+    grid-template-columns:1.1fr 1.4fr;
+    gap:28px;
+  }
+  @media (max-width:860px){
+    .grid-2{grid-template-columns:1fr;}
+  }
+
+  .panel{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 22px 24px;
+    background:var(--paper);
+  }
+  .panel h3{
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  .panel .panel-sub{
+    color:var(--ink-soft);
+    font-size:13.5px;
+    margin-bottom:18px;
+  }
+
+  .clock{
+    font-family:'Fraunces', serif;
+    font-size:38px;
+    font-weight:500;
+    color:var(--navy);
+    letter-spacing:0.01em;
+    margin-bottom:18px;
+  }
+
+  label{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink);
+    margin-bottom:6px;
+    margin-top:16px;
+  }
+  label:first-of-type{margin-top:0;}
+  input[type=text], input[type=email], input[type=password], input[type=date], select, textarea{
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:9px 11px;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14.5px;
+    color:var(--ink);
+    background:#fff;
+  }
+  input[type=text]:focus, input[type=email]:focus, input[type=password]:focus, input[type=date]:focus, select:focus, textarea:focus{
+    outline:2px solid var(--navy);
+    outline-offset:1px;
+    border-color:var(--navy);
+  }
+  textarea{resize:vertical; min-height:70px;}
+
+  fieldset{
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:10px 12px;
+    margin-top:8px;
+  }
+  fieldset legend{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    padding:0 4px;
+  }
+  .check-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:5px 0;
+    font-size:14px;
+  }
+  .check-row input{width:auto;}
+
+  .btn{
+    appearance:none;
+    border:none;
+    background:var(--navy);
+    color:#fff;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    padding:11px 20px;
+    border-radius:4px;
+    cursor:pointer;
+    margin-top:20px;
+  }
+  .btn:hover{background:var(--navy-deep);}
+
+  .stat-row{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:14px;
+    margin-bottom:20px;
+  }
+  .stat-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px 16px;
+  }
+  .stat-card .num{
+    font-family:'Fraunces', serif;
+    font-size:30px;
+    font-weight:600;
+    color:var(--navy-deep);
+    line-height:1;
+  }
+  .stat-card .lbl{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+  .stat-card.ok .num{color:var(--ok);}
+  .stat-card.warn .num{color:var(--warn);}
+  .stat-card.info .num{color:var(--info);}
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+  }
+  thead th{
+    text-align:left;
+    font-weight:600;
+    color:var(--ink-soft);
+    border-bottom:1px solid var(--line);
+    padding:8px 10px;
+  }
+  tbody td{
+    padding:9px 10px;
+    border-bottom:1px solid #ECEEEC;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  .empty-row td{
+    color:var(--ink-soft);
+    text-align:center;
+    padding:22px 10px;
+  }
+  .badge{
+    display:inline-block;
+    padding:2px 9px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+  }
+  .badge.ok{background:#E4F1EA; color:var(--ok);}
+  .badge.warn{background:#F5EAD7; color:var(--warn);}
+  .badge.info{background:#E7EDF2; color:var(--info);}
+
+  .indicator-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:9px 0;
+    border-bottom:1px solid #ECEEEC;
+    font-size:14px;
+  }
+  .indicator-row:last-child{border-bottom:none;}
+  .indicator-row .bar{
+    flex:1;
+    height:8px;
+    background:var(--panel);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .indicator-row .bar span{
+    display:block;
+    height:100%;
+    background:var(--teal);
+  }
+  .indicator-row .area-name{width:170px; flex-shrink:0;}
+  .indicator-row .pct{width:42px; text-align:right; color:var(--ink-soft); font-size:13px;}
+
+  .note{
+    background:var(--panel);
+    border-left:3px solid var(--gold);
+    padding:11px 14px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    border-radius:0 4px 4px 0;
+    margin-top:22px;
+  }
+
+  .goal-block{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px;
+    margin-top:8px;
+  }
+  .goal-block p{
+    max-width:70ch;
+    color:var(--ink-soft);
+    font-size:15px;
+  }
+
+  /* ---------- Batas jam masuk ---------- */
+  .cutoff{
+    display:flex; align-items:center; gap:10px;
+    padding:10px 14px; border-radius:4px; margin:-6px 0 18px;
+    font-size:13.5px; font-weight:500;
+    background:#E4F1EA; color:var(--ok); border:1px solid #CFE6D8;
+  }
+  .cutoff.late{ background:#F5EAD7; color:#8a5f14; border-color:#EBD9B8; }
+  .cutoff .dot{ width:8px; height:8px; border-radius:50%; background:currentColor; flex-shrink:0; }
+  .msg-ok, .msg-late{
+    display:none; margin-top:16px; padding:11px 14px; border-radius:4px; font-size:13.5px; font-weight:500;
+  }
+  .msg-ok{ background:#E4F1EA; color:var(--ok); }
+  .msg-late{ background:#F5EAD7; color:#8a5f14; }
+  .ket{ display:block; font-size:11.5px; color:var(--ink-soft); margin-top:2px; }
+
+  /* ---------- Kepala Dinas ---------- */
+  .login-box{ max-width:420px; margin:0 auto; }
+  .filter-bar{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;
+    margin-bottom:6px;
+  }
+  .filter-bar label{ margin-top:0; }
+  @media (max-width:860px){ .filter-bar{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .filter-bar{grid-template-columns:1fr;} .stat-row{grid-template-columns:repeat(2,1fr);} }
+  .toolbar{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin:6px 0 14px; }
+  .toolbar .btn{ margin-top:0; }
+  .btn.ghost{ background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  .btn.ghost:hover{ background:var(--panel); }
+  .table-wrap{ overflow-x:auto; }
+  .role-chip{
+    display:inline-block; font-size:12px; font-weight:600; padding:3px 10px; border-radius:20px;
+    background:#F5EAD7; color:#8a5f14; margin-left:8px; vertical-align:middle;
+  }
+
+  /* ---------- Login gate ---------- */
+  body.locked header.site-header, body.locked .contact-strip, body.locked nav.tabs,
+  body.locked main, body.locked footer{ display:none; }
+  #login-screen{ display:none; }
+  body.locked #login-screen{
+    display:flex; min-height:100vh; align-items:center; justify-content:center; padding:24px;
+    background:linear-gradient(135deg,#0A2836 0%,#0F3A4C 45%,#2E6E5E 100%);
+  }
+  .login-card{
+    width:100%; max-width:420px; background:#fff; border-radius:10px; padding:32px 30px 28px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35); border-top:5px solid var(--gold);
+  }
+  .login-card .agency{ font-size:12.5px; color:var(--ink-soft); margin-bottom:6px; }
+  .login-card h1{ font-size:28px; margin-bottom:4px; }
+  .login-card .sub{ color:var(--ink-soft); font-size:14px; margin-bottom:22px; }
+  .login-card .btn{ width:100%; margin-top:22px; padding:12px; }
+  .login-error{ display:none; margin-top:14px; padding:10px 12px; background:#FBE9E7; color:#B3261E; border-radius:4px; font-size:13.5px; font-weight:500; }
+  .pw-row{ position:relative; }
+  .pw-row input{ padding-right:68px; }
+  .pw-toggle{
+    position:absolute; right:6px; top:50%; transform:translateY(-50%);
+    background:none; border:none; color:var(--navy); font-weight:600; font-size:12.5px; cursor:pointer; padding:6px 8px;
+    font-family:'IBM Plex Sans', sans-serif;
+  }
+  .logout-link{
+    margin-left:auto; background:none; border:1px solid #5B7F8D; color:#fff; border-radius:4px;
+    padding:3px 12px; font-size:13px; cursor:pointer; font-family:'IBM Plex Sans', sans-serif;
+  }
+  .logout-link:hover{ background:rgba(255,255,255,.12); }
+
+  /* ---------- Dashboard berwarna ---------- */
+  .dash-hero{
+    background:linear-gradient(120deg,#0F3A4C 0%,#2E6E5E 62%,#C08A2E 100%);
+    color:#fff; border-radius:8px; padding:24px 26px; margin-bottom:22px;
+  }
+  .dash-hero h2{ color:#fff; font-size:25px; }
+  .dash-hero p{ margin:6px 0 0; color:#E3EEF0; font-size:14.5px; max-width:62ch; }
+  .dash-card{ position:relative; overflow:hidden; border:none; padding:18px 18px 16px; color:#fff; }
+  .dash-card .num{ color:#fff; font-size:34px; }
+  .dash-card .lbl{ color:rgba(255,255,255,.92); font-weight:500; }
+  .dash-card .ico{ position:absolute; right:14px; top:10px; font-size:30px; opacity:.4; }
+  .c-green{ background:linear-gradient(135deg,#2F7D5A,#52B788); }
+  .c-amber{ background:linear-gradient(135deg,#C08A2E,#EBB04F); }
+  .c-blue{ background:linear-gradient(135deg,#2F6DA3,#5DA9E9); }
+  .c-purple{ background:linear-gradient(135deg,#6B4C9A,#A07FD6); }
+  .dash-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:22px; }
+  @media (max-width:860px){ .dash-grid{grid-template-columns:1fr;} }
+  .panel.accent-green{ border-top:4px solid #2F7D5A; }
+  .panel.accent-blue{ border-top:4px solid #2F6DA3; }
+  .panel.accent-purple{ border-top:4px solid #6B4C9A; }
+  .stack{ display:flex; height:22px; border-radius:11px; overflow:hidden; background:var(--panel); margin:6px 0 14px; }
+  .stack span{ display:block; height:100%; transition:width .4s; }
+  .legend{ display:flex; flex-wrap:wrap; gap:8px 20px; font-size:13.5px; }
+  .legend i{ display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:7px; vertical-align:-1px; }
+  #dashboard .indicator-row .pct{ width:120px; font-weight:600; }
+  .indicator-row .bar{ height:10px; }
+  .bar span.b-ok{ background:linear-gradient(90deg,#2F7D5A,#52B788); }
+  .bar span.b-warn{ background:linear-gradient(90deg,#C08A2E,#EBB04F); }
+  .bar span.b-bad{ background:linear-gradient(90deg,#C0392B,#E8705F); }
+  .bar span.b-unit{ background:linear-gradient(90deg,#6B4C9A,#A07FD6); }
+  .indicator-row .area-name.wide{ width:200px; }
+  @media (max-width:560px){ .indicator-row{flex-wrap:wrap;} .indicator-row .area-name, .indicator-row .area-name.wide{width:100%;} }
+  .goal-block{ background:linear-gradient(135deg,#F4F8F6,#FBF4E6); border-left:5px solid var(--gold); }
+
+  footer{
+    background:var(--navy-deep);
+    color:#CFE0E6;
+    margin-top:20px;
+  }
+  .footer-inner{
+    max-width:1120px;
+    margin:0 auto;
+    padding:30px 24px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:16px;
+    font-size:13.5px;
+  }
+  .footer-inner .col strong{
+    display:block;
+    color:#fff;
+    font-family:'Fraunces', serif;
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .footer-inner .col div{margin-top:4px; color:#B7CBD1;}
+
+  /* =====================================================
+     TEMA BERWARNA (semua halaman)
+     ===================================================== */
+  :root{
+    --c-green:#2F7D5A; --c-green2:#52B788;
+    --c-blue:#2F6DA3;  --c-blue2:#5DA9E9;
+    --c-amber:#C08A2E; --c-amber2:#EBB04F;
+    --c-purple:#6B4C9A;--c-purple2:#A07FD6;
+    --c-red:#C0392B;   --c-red2:#E8705F;
+  }
+  body{ background:linear-gradient(180deg,#EAF4F1 0,#F7F4EC 420px,#F3F7FA 100%); background-attachment:fixed; }
+
+  /* Header & footer */
+  header.site-header{
+    background:linear-gradient(120deg,#0A2836 0%,#0F3A4C 40%,#2E6E5E 80%,#3C8C73 100%);
+    border-bottom:4px solid var(--gold);
+  }
+  .agency-label{ color:#F3D9A4; }
+  .contact-strip{ background:linear-gradient(90deg,#0A2836,#14506A); }
+  footer{ background:linear-gradient(120deg,#0A2836,#0F3A4C 55%,#2E6E5E); border-top:4px solid var(--gold); }
+  .footer-inner .col strong{ color:#F3D9A4; }
+
+  /* Tabs: tiap tab punya warna sendiri */
+  nav.tabs{ background:#fff; box-shadow:0 2px 8px rgba(15,58,76,.08); }
+  .tab-btn{ transition:color .15s, background .15s; border-radius:6px 6px 0 0; padding-left:12px; padding-right:12px; margin-right:10px; }
+  .tab-btn:nth-child(1):hover, .tab-btn:nth-child(1).active{ color:var(--c-green);  background:#EAF5EF; border-bottom-color:var(--c-green); }
+  .tab-btn:nth-child(2):hover, .tab-btn:nth-child(2).active{ color:var(--c-blue);   background:#E8F1F9; border-bottom-color:var(--c-blue); }
+  .tab-btn:nth-child(3):hover, .tab-btn:nth-child(3).active{ color:var(--c-purple); background:#F0EAF8; border-bottom-color:var(--c-purple); }
+  .tab-btn:nth-child(4):hover, .tab-btn:nth-child(4).active{ color:#9A6A12;         background:#FBF1DD; border-bottom-color:var(--c-amber); }
+
+  /* Judul bagian */
+  .section-head{ padding-left:14px; border-left:5px solid var(--c-green); }
+  #kebersihan .section-head{ border-left-color:var(--c-blue); }
+  #kepala .section-head{ border-left-color:var(--c-amber); }
+  #absensi .section-head h2{ color:var(--c-green); }
+  #kebersihan .section-head h2{ color:var(--c-blue); }
+  #kepala .section-head h2{ color:#9A6A12; }
+
+  /* Panel: garis aksen per halaman */
+  #absensi .panel{ border-top:4px solid var(--c-green); background:linear-gradient(180deg,#F4FBF7 0,#fff 90px); }
+  #kebersihan .panel{ border-top:4px solid var(--c-blue); background:linear-gradient(180deg,#F1F7FC 0,#fff 90px); }
+  #kepala .panel{ border-top:4px solid var(--c-amber); background:linear-gradient(180deg,#FDF6E7 0,#fff 90px); }
+  #dashboard .panel{ background:#fff; }
+  .panel{ box-shadow:0 2px 10px rgba(15,58,76,.06); }
+  #absensi .panel h3{ color:var(--c-green); }
+  #kebersihan .panel h3{ color:var(--c-blue); }
+  #kepala .panel h3{ color:#9A6A12; }
+  .clock{ background:linear-gradient(90deg,var(--c-green),var(--c-blue)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  /* Kartu statistik berwarna di semua halaman */
+  .stat-card{ position:relative; overflow:hidden; border:none; color:#fff; background:linear-gradient(135deg,var(--c-purple),var(--c-purple2)); box-shadow:0 3px 10px rgba(15,58,76,.15); }
+  .stat-card::after{ content:''; position:absolute; right:-18px; top:-18px; width:70px; height:70px; border-radius:50%; background:rgba(255,255,255,.18); }
+  .stat-card.ok{   background:linear-gradient(135deg,var(--c-green),var(--c-green2)); }
+  .stat-card.warn{ background:linear-gradient(135deg,var(--c-amber),var(--c-amber2)); }
+  .stat-card.info{ background:linear-gradient(135deg,var(--c-blue),var(--c-blue2)); }
+  .stat-card.bad{  background:linear-gradient(135deg,var(--c-red),var(--c-red2)); }
+  .stat-card .num, .stat-card.ok .num, .stat-card.warn .num, .stat-card.info .num, .stat-card.bad .num{ color:#fff; }
+  .stat-card .lbl{ color:rgba(255,255,255,.93); font-weight:500; }
+  .dash-card.c-green{  background:linear-gradient(135deg,#2F7D5A,#52B788); }
+  .dash-card.c-amber{  background:linear-gradient(135deg,#C08A2E,#EBB04F); }
+  .dash-card.c-blue{   background:linear-gradient(135deg,#2F6DA3,#5DA9E9); }
+  .dash-card.c-purple{ background:linear-gradient(135deg,#6B4C9A,#A07FD6); }
+
+  /* Tabel */
+  #absensi thead th{ background:#E3F3EA; color:#1F5F42; border-bottom:2px solid var(--c-green); }
+  #kebersihan thead th{ background:#E1EEF8; color:#1F5282; border-bottom:2px solid var(--c-blue); }
+  #kepala thead th{ background:#FAEBCB; color:#7A5410; border-bottom:2px solid var(--c-amber); }
+  tbody tr:nth-child(even) td{ background:rgba(15,58,76,.025); }
+  tbody tr:hover td{ background:rgba(192,138,46,.09); }
+
+  /* Badge solid */
+  .badge{ padding:3px 11px; }
+  .badge.ok{   background:var(--c-green); color:#fff; }
+  .badge.warn{ background:var(--c-amber2); color:#4a3306; }
+  .badge.info{ background:var(--c-blue2); color:#0d2f4d; }
+  .badge.bad{  background:var(--c-red2); color:#fff; }
+
+  /* Tombol */
+  .btn{ background:linear-gradient(135deg,#0F3A4C,#2E6E5E); box-shadow:0 2px 6px rgba(15,58,76,.25); transition:transform .1s, box-shadow .15s; }
+  .btn:hover{ background:linear-gradient(135deg,#0A2836,#245C4E); transform:translateY(-1px); box-shadow:0 4px 10px rgba(15,58,76,.3); }
+  #absensi .btn{ background:linear-gradient(135deg,var(--c-green),#3F9C73); }
+  #kebersihan .btn{ background:linear-gradient(135deg,var(--c-blue),#4A8FCB); }
+  #kepala .btn{ background:linear-gradient(135deg,#B07A1E,var(--c-amber2)); color:#fff; }
+  #kepala .btn.ghost, .btn.ghost{ background:#fff; color:var(--navy); box-shadow:none; }
+  #kepala .btn.ghost{ color:#9A6A12; border-color:var(--c-amber); }
+  #kepala .btn.ghost:hover{ background:#FBF1DD; }
+
+  /* Input fokus per halaman */
+  #absensi input:focus, #absensi select:focus{ outline-color:var(--c-green); border-color:var(--c-green); }
+  #kebersihan input:focus, #kebersihan select:focus, #kebersihan textarea:focus{ outline-color:var(--c-blue); border-color:var(--c-blue); }
+  #kepala input:focus, #kepala select:focus{ outline-color:var(--c-amber); border-color:var(--c-amber); }
+
+  /* Catatan */
+  #absensi .note{ border-left-color:var(--c-green); background:#EAF5EF; }
+  #kebersihan .note{ border-left-color:var(--c-blue); background:#E8F1F9; }
+  #kepala .note{ border-left-color:var(--c-amber); background:#FBF1DD; }
+  .role-chip{ background:var(--c-amber2); color:#4a3306; }
+
+  /* Halaman login */
+  body.locked #login-screen{
+    background:
+      radial-gradient(circle at 15% 20%, rgba(235,176,79,.35) 0, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(93,169,233,.30) 0, transparent 42%),
+      linear-gradient(135deg,#0A2836 0%,#0F3A4C 45%,#2E6E5E 100%);
+  }
+  .login-wrap{ display:grid; grid-template-columns:1.1fr 420px; gap:56px; max-width:1000px; width:100%; align-items:center; }
+  .welcome{ color:#fff; }
+  .welcome-tag{
+    display:inline-block; font-size:12.5px; letter-spacing:.03em; padding:5px 12px; border-radius:20px;
+    background:rgba(243,217,164,.18); color:#F3D9A4; border:1px solid rgba(243,217,164,.4); margin-bottom:16px;
+  }
+  .welcome h2{ color:#fff; font-size:clamp(30px,4.5vw,44px); font-weight:600; line-height:1.15; letter-spacing:-.01em; margin-bottom:16px; }
+  .welcome h2 span{ background:linear-gradient(90deg,#F3D9A4,#EBB04F); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .welcome p{ color:#D9E8EC; font-size:16px; max-width:52ch; margin:0 0 12px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+  .chip{ padding:7px 14px; border-radius:20px; font-size:13.5px; font-weight:600; color:#fff; }
+  .chip.c1{ background:linear-gradient(135deg,#2F7D5A,#52B788); }
+  .chip.c2{ background:linear-gradient(135deg,#2F6DA3,#5DA9E9); }
+  .chip.c3{ background:linear-gradient(135deg,#6B4C9A,#A07FD6); }
+  .login-card{ border-top:5px solid var(--gold); }
+  .login-card .agency{ color:var(--c-amber); font-weight:700; letter-spacing:.06em; }
+  .login-card .btn{ background:linear-gradient(135deg,#0F3A4C,#2E6E5E); }
+  @media (max-width:860px){ .login-wrap{ grid-template-columns:1fr; gap:28px; max-width:440px; } .welcome{ text-align:left; } }
+
+  /* =====================================================
+     REVISI: 6 tab, Absen Pulang, Supervisor Office Boy, evaluasi
+     ===================================================== */
+  :root{ --c-teal:#1F8A8A; --c-teal2:#4FBFBF; --c-terra:#B8561F; --c-terra2:#E58B52; }
+  .tab-btn:nth-child(1):hover, .tab-btn:nth-child(1).active{ color:var(--c-green);  background:#EAF5EF; border-bottom-color:var(--c-green); }
+  .tab-btn:nth-child(2):hover, .tab-btn:nth-child(2).active{ color:var(--c-teal);   background:#E6F5F5; border-bottom-color:var(--c-teal); }
+  .tab-btn:nth-child(3):hover, .tab-btn:nth-child(3).active{ color:var(--c-blue);   background:#E8F1F9; border-bottom-color:var(--c-blue); }
+  .tab-btn:nth-child(4):hover, .tab-btn:nth-child(4).active{ color:var(--c-purple); background:#F0EAF8; border-bottom-color:var(--c-purple); }
+  .tab-btn:nth-child(5):hover, .tab-btn:nth-child(5).active{ color:#9A6A12;         background:#FBF1DD; border-bottom-color:var(--c-amber); }
+  .tab-btn:nth-child(6):hover, .tab-btn:nth-child(6).active{ color:var(--c-terra);  background:#FCEEE5; border-bottom-color:var(--c-terra); }
+
+  #pulang .section-head{ border-left-color:var(--c-teal); }
+  #supervisor .section-head{ border-left-color:var(--c-terra); }
+  #pulang .section-head h2, #pulang .panel h3{ color:var(--c-teal); }
+  #supervisor .section-head h2, #supervisor .panel h3{ color:var(--c-terra); }
+  #pulang .panel{ border-top:4px solid var(--c-teal); background:linear-gradient(180deg,#EDF8F8 0,#fff 90px); }
+  #supervisor .panel{ border-top:4px solid var(--c-terra); background:linear-gradient(180deg,#FDF2EA 0,#fff 90px); }
+  #pulang thead th{ background:#D6EEEE; color:#145F5F; border-bottom:2px solid var(--c-teal); }
+  #supervisor thead th{ background:#F8DCCB; color:#8A3C10; border-bottom:2px solid var(--c-terra); }
+  #pulang .btn{ background:linear-gradient(135deg,var(--c-teal),#35A8A8); }
+  #supervisor .btn{ background:linear-gradient(135deg,#9E4616,var(--c-terra2)); color:#fff; }
+  #supervisor .btn.ghost{ background:#fff; color:var(--c-terra); border:1px solid var(--c-terra); box-shadow:none; }
+  #supervisor .btn.ghost:hover{ background:#FCEEE5; }
+  #pulang input:focus{ outline-color:var(--c-teal); border-color:var(--c-teal); }
+  #supervisor input:focus, #supervisor select:focus{ outline-color:var(--c-terra); border-color:var(--c-terra); }
+  #pulang .note{ border-left-color:var(--c-teal); background:#E6F5F5; }
+  #supervisor .note{ border-left-color:var(--c-terra); background:#FCEEE5; }
+  #pulang .msg-ok, #pulang .msg-late{ margin-top:16px; }
+
+  .stat-row.five{ grid-template-columns:repeat(5,1fr); }
+  @media (max-width:860px){ .stat-row.five{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:520px){ .stat-row.five{ grid-template-columns:repeat(2,1fr); } }
+
+  /* Evaluasi */
+  .eval-top{ display:grid; grid-template-columns:150px 150px 1fr; gap:14px; align-items:stretch; margin-bottom:18px; }
+  .eval-score{ border:1px solid var(--line); border-radius:6px; padding:12px 14px; background:#fff; text-align:center; }
+  .eval-score .big{ font-family:'Fraunces',serif; font-size:34px; font-weight:600; line-height:1.1; color:var(--navy-deep); }
+  .eval-score .lbl{ font-size:12.5px; color:var(--ink-soft); margin:4px 0 6px; }
+  .eval-text{ border-left:4px solid var(--gold); background:var(--panel); padding:12px 14px; border-radius:0 6px 6px 0; font-size:14px; color:var(--ink); }
+  .eval-sub{ font-size:14.5px; font-weight:600; margin:18px 0 6px; font-family:'Fraunces',serif; }
+  @media (max-width:860px){ .eval-top{ grid-template-columns:1fr 1fr; } .eval-text{ grid-column:1/-1; } }
+  .mini-row{ display:flex; align-items:center; gap:12px; padding:8px 0; border-bottom:1px solid #ECEEEC; font-size:13.5px; }
+  .mini-row:last-child{ border-bottom:none; }
+  .mini-row .nm{ font-weight:600; min-width:150px; }
+  .mini-row .dt{ color:var(--ink-soft); flex:1; }
+  .mini-empty{ color:var(--ink-soft); font-size:13.5px; padding:8px 0; }
+</style>
+</head>
+<body class="locked">
+
+<!-- ============ LOGIN ============ -->
+<div id="login-screen">
+  <div class="login-wrap">
+    <div class="welcome">
+      <div class="welcome-tag">Dinas Kependudukan dan Pencatatan Sipil</div>
+      <h2>Selamat datang di <span>SIAP DUKCAPIL</span></h2>
+      <p>Sistem Informasi Absensi Pegawai dan Monitoring Kebersihan Dinas Kependudukan dan Pencatatan Sipil.</p>
+      <p>Silakan masuk menggunakan akun yang telah terdaftar untuk mengakses layanan.</p>
+      <div class="chips">
+        <span class="chip c1">✅ Absensi Pegawai</span>
+        <span class="chip c2">🧹 Monitoring Kebersihan</span>
+        <span class="chip c3">📊 Dashboard Dinas</span>
+      </div>
+    </div>
+
+    <div class="login-card">
+      <div class="agency">SIAP-DUKCAPIL</div>
+      <h1>Masuk Akun</h1>
+      <div class="sub">Gunakan akun Gmail yang telah terdaftar.</div>
+
+      <label for="login-email">Email (Gmail)</label>
+      <input type="email" id="login-email" placeholder="nama@gmail.com" autocomplete="username" />
+
+      <label for="login-pass">Password</label>
+      <div class="pw-row">
+        <input type="password" id="login-pass" placeholder="Masukkan password" autocomplete="current-password" />
+        <button type="button" class="pw-toggle" id="pw-toggle" onclick="togglePw()">Tampilkan</button>
+      </div>
+
+      <div class="login-error" id="login-error"></div>
+      <button class="btn" onclick="doLogin()">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="agency-label">Dinas Kependudukan dan Pencatatan Sipil &nbsp;•&nbsp; Program Studi Administrasi Negara</div>
+    <h1>SIAP-DUKCAPIL</h1>
+    <p class="tagline">Sistem Informasi Absensi Pegawai &amp; Monitoring Kebersihan Lingkungan Dinas.</p>
+  </div>
+</header>
+
+<div class="contact-strip">
+  <div class="contact-strip-inner">
+    <span>📍 Kota Serang, Banten</span>
+    <span>📞 0838-9656-2123</span>
+    <span id="sync-status" style="color:#F3D9A4;"></span>
+    <button class="logout-link" onclick="doLogout()">Keluar akun</button>
+  </div>
+</div>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="absensi">Absen Masuk</button>
+    <button class="tab-btn" data-tab="pulang">Absen Pulang</button>
+    <button class="tab-btn" data-tab="kebersihan">Kebersihan Lingkungan</button>
+    <button class="tab-btn" data-tab="dashboard">Dashboard</button>
+    <button class="tab-btn" data-tab="kepala">🔒 Kepala Dinas</button>
+    <button class="tab-btn" data-tab="supervisor">🔒 Supervisor Office Boy</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ ABSENSI ============ -->
+  <section class="view active" id="absensi">
+    <div class="section-head">
+      <h2>Absen Masuk</h2>
+      <p>Catat kehadiran pegawai secara harian. Batas absen masuk adalah pukul 07:30 WIB; lewat dari jam tersebut otomatis tercatat Terlambat. Absen pulang dilakukan pada halaman Absen Pulang.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="cutoff" id="cutoff"><span class="dot"></span><span id="cutoff-text">Batas absen masuk 07:30</span></div>
+        <h3>Isi Absensi</h3>
+        <div class="panel-sub">Lengkapi data pegawai untuk mencatat kehadiran.</div>
+
+        <label for="a-nama">Nama Pegawai</label>
+        <input type="text" id="a-nama" placeholder="Contoh: Siti Aminah" />
+
+        <label for="a-nip">NIP</label>
+        <input type="text" id="a-nip" placeholder="Contoh: 198501012010012001" inputmode="numeric" oninput="renderAbsensi()" />
+
+        <label for="a-unit">Unit Kerja</label>
+        <select id="a-unit">
+          <option>Sekretariat</option>
+          <option>Pelayanan Pendaftaran Penduduk</option>
+          <option>Pelayanan Pencatatan Sipil</option>
+          <option>Pengelolaan Informasi Administrasi Kependudukan</option>
+          <option>Pemanfaatan Data dan Inovasi Pelayanan</option>
+        </select>
+
+        <label for="a-status">Jenis Absensi</label>
+        <select id="a-status">
+          <option value="Masuk">Absen Masuk (status otomatis: Hadir / Terlambat)</option>
+          <option value="Izin">Izin</option>
+        </select>
+
+        <button class="btn" onclick="saveAbsensi()">Simpan Absensi Masuk</button>
+        <div id="a-msg"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Absensi Seluruh Pegawai</h3>
+        <div class="panel-sub">Daftar absensi seluruh pegawai, tampil otomatis di semua perangkat. NIP tidak ditampilkan di sini.</div>
+
+        <div class="stat-row">
+          <div class="stat-card ok"><div class="num" id="st-hadir">0</div><div class="lbl">Hadir</div></div>
+          <div class="stat-card warn"><div class="num" id="st-telat">0</div><div class="lbl">Terlambat</div></div>
+          <div class="stat-card info"><div class="num" id="st-izin">0</div><div class="lbl">Izin</div></div>
+          <div class="stat-card"><div class="num" id="st-total">0</div><div class="lbl">Data</div></div>
+        </div>
+
+        <div class="table-wrap"><table>
+          <thead>
+            <tr><th>Tanggal</th><th>Nama</th><th>Unit</th><th>Jam Masuk</th><th>Jam Pulang</th><th>Status</th></tr>
+          </thead>
+          <tbody id="absensi-table"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABSEN PULANG ============ -->
+  <section class="view" id="pulang">
+    <div class="section-head">
+      <h2>Absen Pulang</h2>
+      <p>Halaman terpisah dari absen masuk. Jam pulang standar pukul 16:00 WIB; pegawai harus sudah melakukan absen masuk pada hari yang sama.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="clock" id="clock2">00:00:00</div>
+        <h3>Isi Absen Pulang</h3>
+        <div class="panel-sub">Masukkan NIP, data absen masuk Anda hari ini akan tampil otomatis.</div>
+
+        <label for="p-nip">NIP</label>
+        <input type="text" id="p-nip" placeholder="Contoh: 198501012010012001" inputmode="numeric" oninput="renderPulang()" />
+
+        <div class="note" id="p-info" style="margin-top:16px;"></div>
+
+        <button class="btn" onclick="savePulang()">Simpan Absensi Pulang</button>
+        <div id="p-msg"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Masuk &amp; Pulang Seluruh Pegawai</h3>
+        <div class="panel-sub">Menampilkan data absen masuk dan pulang seluruh pegawai.</div>
+
+        <div class="stat-row">
+          <div class="stat-card"><div class="num" id="p-total">0</div><div class="lbl">Data</div></div>
+          <div class="stat-card ok"><div class="num" id="p-sudah">0</div><div class="lbl">Sudah Pulang</div></div>
+          <div class="stat-card warn"><div class="num" id="p-belum">0</div><div class="lbl">Belum Pulang</div></div>
+          <div class="stat-card bad"><div class="num" id="p-awal">0</div><div class="lbl">Pulang Awal</div></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tanggal</th><th>Nama</th><th>Jam Masuk</th><th>Jam Pulang</th><th>Durasi</th><th>Keterangan</th></tr>
+            </thead>
+            <tbody id="pulang-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KEBERSIHAN ============ -->
+  <section class="view" id="kebersihan">
+    <div class="section-head">
+      <h2>Monitoring Kebersihan</h2>
+      <p>Catat hasil pemeriksaan kebersihan area kantor secara berkala.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Formulir Pemeriksaan</h3>
+        <div class="panel-sub">Pilih area, kondisi, dan isi nama pelapor.</div>
+
+        <label for="k-area">Area yang Diperiksa</label>
+        <select id="k-area">
+          <option>Ruang Pelayanan</option>
+          <option>Ruang Tunggu</option>
+          <option>Ruang Kerja Pegawai</option>
+          <option>Toilet</option>
+          <option>Halaman/Taman</option>
+          <option>Tempat Parkir</option>
+          <option>Tempat Pengelolaan Sampah</option>
+        </select>
+
+        <label for="k-kondisi">Kondisi Kebersihan</label>
+        <select id="k-kondisi">
+          <option value="Bersih">Bersih</option>
+          <option value="Cukup Bersih">Cukup Bersih</option>
+          <option value="Tidak Bersih">Tidak Bersih</option>
+        </select>
+
+        <label for="k-petugas">Nama Pelapor (Office Boy)</label>
+        <input type="text" id="k-petugas" placeholder="Nama pelapor" />
+
+        <label for="k-catatan">Catatan</label>
+        <textarea id="k-catatan" placeholder="Catatan tambahan (opsional)"></textarea>
+
+        <button class="btn" onclick="saveKebersihan()">Simpan Pemeriksaan</button>
+        <div id="k-msg"></div>
+
+        <div class="note">Prototype akademik. Data tersimpan di database cloud dan tampil otomatis di semua perangkat (lihat status koneksi di bagian atas).</div>
+      </div>
+
+      <div class="panel">
+        <h3>Rekap Kebersihan Lingkungan</h3>
+        <div class="panel-sub">Ringkasan hasil pemeriksaan seluruh area. Nama pelapor hanya dapat dilihat Supervisor Office Boy.</div>
+
+        <div class="stat-row">
+          <div class="stat-card ok"><div class="num" id="st-bersih">0</div><div class="lbl">Bersih</div></div>
+          <div class="stat-card warn"><div class="num" id="st-cukup">0</div><div class="lbl">Cukup</div></div>
+          <div class="stat-card bad"><div class="num" id="st-perlu">0</div><div class="lbl">Tidak Bersih</div></div>
+          <div class="stat-card"><div class="num" id="st-periksa">0</div><div class="lbl">Pemeriksaan</div></div>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Tanggal</th><th>Jam</th><th>Area</th><th>Kondisi</th><th>Catatan</th></tr>
+          </thead>
+          <tbody id="kebersihan-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="view" id="dashboard">
+    <div class="dash-hero">
+      <h2>Dashboard Dinas</h2>
+      <p>Ringkasan gabungan absensi pegawai dan kebersihan lingkungan. Batas absen masuk 07:30 WIB.</p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card dash-card c-green"><span class="ico">✅</span><div class="num" id="d-hadir">0</div><div class="lbl">Pegawai Hadir</div></div>
+      <div class="stat-card dash-card c-amber"><span class="ico">⏰</span><div class="num" id="d-telat">0</div><div class="lbl">Terlambat</div></div>
+      <div class="stat-card dash-card c-blue"><span class="ico">🧹</span><div class="num" id="d-bersih">0%</div><div class="lbl">Area Bersih</div></div>
+      <div class="stat-card dash-card c-purple"><span class="ico">📋</span><div class="num" id="d-periksa">0</div><div class="lbl">Pemeriksaan</div></div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="panel accent-green">
+        <h3>Komposisi Kehadiran</h3>
+        <div class="panel-sub">Perbandingan Hadir, Terlambat, dan Izin.</div>
+        <div class="stack" id="d-stack"></div>
+        <div class="legend" id="d-legend"></div>
+      </div>
+      <div class="panel accent-purple">
+        <h3>Absensi per Unit Kerja</h3>
+        <div class="panel-sub">Jumlah data absensi pada setiap unit.</div>
+        <div id="unit-list"></div>
+      </div>
+    </div>
+
+    <div class="panel accent-blue" style="margin-bottom:22px;">
+      <h3>Indikator Kebersihan per Area</h3>
+      <div class="panel-sub">Kondisi terakhir yang tercatat untuk setiap area.</div>
+      <div id="indicator-list">
+        <div class="note" style="margin-top:0;">Belum ada data pemeriksaan.</div>
+      </div>
+    </div>
+
+    <div class="goal-block">
+      <h3 style="margin-bottom:10px;">Tujuan Sistem</h3>
+      <p>Mendukung tertib administrasi kepegawaian sekaligus membantu monitoring kebersihan lingkungan kantor secara sederhana, terukur, dan terdokumentasi.</p>
+      <p style="margin-bottom:0; font-size:13.5px;">Prototype untuk pembelajaran — Program Studi Administrasi Negara.</p>
+    </div>
+  </section>
+
+  <!-- ============ KEPALA DINAS ============ -->
+  <section class="view" id="kepala">
+    <div class="section-head">
+      <h2>Monitoring Absensi — Kepala Dinas <span class="role-chip" id="role-chip" style="display:none;">Kepala Dinas</span></h2>
+      <p>Halaman khusus Kepala Dinas untuk melihat nama pegawai beserta waktu absen masuk dan pulang, serta evaluasi kedisiplinan.</p>
+    </div>
+
+    <div id="kepala-login">
+      <div class="panel login-box">
+        <h3>Masuk sebagai Kepala Dinas</h3>
+        <div class="panel-sub">Masukkan PIN untuk membuka rekap seluruh pegawai.</div>
+        <label for="kepala-pin">PIN</label>
+        <input type="password" id="kepala-pin" placeholder="Masukkan PIN" autocomplete="off" />
+        <button class="btn" onclick="loginKepala()">Masuk</button>
+        <div class="note">PIN demo prototype: <strong>123456</strong> (ubah pada konstanta <code>KEPALA_PIN</code> di kode).</div>
+      </div>
+    </div>
+
+    <div id="kepala-panel" style="display:none;">
+      <div class="stat-row five">
+        <div class="stat-card ok"><div class="num" id="kp-hadir">0</div><div class="lbl">Hadir (tepat waktu)</div></div>
+        <div class="stat-card warn"><div class="num" id="kp-telat">0</div><div class="lbl">Terlambat</div></div>
+        <div class="stat-card info"><div class="num" id="kp-izin">0</div><div class="lbl">Izin</div></div>
+        <div class="stat-card bad"><div class="num" id="kp-pulang">0</div><div class="lbl">Sudah Absen Pulang</div></div>
+        <div class="stat-card"><div class="num" id="kp-total">0</div><div class="lbl">Total Data</div></div>
+      </div>
+
+      <div class="panel" style="margin-bottom:22px;">
+        <h3>Evaluasi Kedisiplinan Pegawai</h3>
+        <div class="panel-sub">Dihitung dari seluruh data absensi. Tepat waktu = absen masuk sampai 07:30 WIB.</div>
+
+        <div class="eval-top">
+          <div class="eval-score"><div class="big" id="ev-pct">–</div><div class="lbl">Tepat waktu</div><span id="ev-pred"></span></div>
+          <div class="eval-score"><div class="big" id="ev-pulang">–</div><div class="lbl">Sudah absen pulang</div></div>
+          <div class="eval-text" id="ev-text"></div>
+        </div>
+
+        <div class="eval-sub">Evaluasi per Unit Kerja</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Unit Kerja</th><th>Absen Masuk</th><th>Tepat Waktu</th><th>Terlambat</th><th>Izin</th><th>% Tepat Waktu</th><th>Predikat</th></tr></thead>
+            <tbody id="ev-unit"></tbody>
+          </table>
+        </div>
+
+        <div class="dash-grid" style="margin:18px 0 0;">
+          <div>
+            <div class="eval-sub" style="margin-top:0;">Pegawai dengan Keterlambatan Terbanyak</div>
+            <div id="ev-late"></div>
+          </div>
+          <div>
+            <div class="eval-sub" style="margin-top:0;">Belum Absen Pulang Hari Ini</div>
+            <div id="ev-belum"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Daftar Absensi Pegawai</h3>
+        <div class="panel-sub">Nama pegawai beserta waktu absen masuk dan pulang. Gunakan filter untuk menyaring data.</div>
+
+        <div class="filter-bar">
+          <div>
+            <label for="kf-tgl">Tanggal (kosong = semua)</label>
+            <input type="date" id="kf-tgl" onchange="renderKepala()" />
+          </div>
+          <div>
+            <label for="kf-unit">Unit Kerja</label>
+            <select id="kf-unit" onchange="renderKepala()">
+              <option value="">Semua unit</option>
+              <option>Sekretariat</option>
+              <option>Pelayanan Pendaftaran Penduduk</option>
+              <option>Pelayanan Pencatatan Sipil</option>
+              <option>Pengelolaan Informasi Administrasi Kependudukan</option>
+              <option>Pemanfaatan Data dan Inovasi Pelayanan</option>
+            </select>
+          </div>
+          <div>
+            <label for="kf-status">Status</label>
+            <select id="kf-status" onchange="renderKepala()">
+              <option value="">Semua status</option>
+              <option>Hadir</option>
+              <option>Terlambat</option>
+              <option>Izin</option>
+            </select>
+          </div>
+          <div>
+            <label for="kf-cari">Cari Nama / NIP</label>
+            <input type="text" id="kf-cari" placeholder="Ketik nama atau NIP" oninput="renderKepala()" />
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div style="font-size:13.5px; color:var(--ink-soft);" id="kp-info"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn ghost" onclick="resetFilterKepala()">Reset Filter</button>
+            <button class="btn" onclick="exportCSV()">Unduh CSV</button>
+            <button class="btn ghost" onclick="logoutKepala()">Keluar</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tanggal</th><th>Nama</th><th>NIP</th><th>Unit</th><th>Jam Masuk</th><th>Jam Pulang</th><th>Status</th><th>Keterangan</th></tr>
+            </thead>
+            <tbody id="kepala-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SUPERVISOR OFFICE BOY ============ -->
+  <section class="view" id="supervisor">
+    <div class="section-head">
+      <h2>Monitoring Kebersihan — Supervisor Office Boy <span class="role-chip" id="sv-chip" style="display:none;">Supervisor</span></h2>
+      <p>Halaman khusus Supervisor Office Boy (kepala divisi) untuk melihat nama-nama yang melaporkan kebersihan lingkungan, serta evaluasi kebersihan.</p>
+    </div>
+
+    <div id="sv-login">
+      <div class="panel login-box">
+        <h3>Masuk sebagai Supervisor Office Boy</h3>
+        <div class="panel-sub">Masukkan PIN untuk membuka laporan kebersihan.</div>
+        <label for="sv-pin">PIN</label>
+        <input type="password" id="sv-pin" placeholder="Masukkan PIN" autocomplete="off" />
+        <button class="btn" onclick="loginSupervisor()">Masuk</button>
+        <div class="note">PIN demo prototype: <strong>654321</strong> (ubah pada konstanta <code>SV_PIN</code> di kode).</div>
+      </div>
+    </div>
+
+    <div id="sv-panel" style="display:none;">
+      <div class="stat-row">
+        <div class="stat-card ok"><div class="num" id="sv-bersih">0</div><div class="lbl">Bersih</div></div>
+        <div class="stat-card warn"><div class="num" id="sv-cukup">0</div><div class="lbl">Cukup Bersih</div></div>
+        <div class="stat-card bad"><div class="num" id="sv-tidak">0</div><div class="lbl">Tidak Bersih</div></div>
+        <div class="stat-card"><div class="num" id="sv-total">0</div><div class="lbl">Total Laporan</div></div>
+      </div>
+
+      <div class="panel" style="margin-bottom:22px;">
+        <h3>Evaluasi Kebersihan Lingkungan</h3>
+        <div class="panel-sub">Dihitung dari seluruh laporan. Skor: Bersih = 100, Cukup Bersih = 60, Tidak Bersih = 25.</div>
+
+        <div class="eval-top">
+          <div class="eval-score"><div class="big" id="sv-skor">–</div><div class="lbl">Skor rata-rata</div><span id="sv-pred"></span></div>
+          <div class="eval-score"><div class="big" id="sv-pct">–</div><div class="lbl">Laporan "Bersih"</div></div>
+          <div class="eval-text" id="sv-text"></div>
+        </div>
+
+        <div class="eval-sub">Evaluasi per Area</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Area</th><th>Laporan</th><th>Bersih</th><th>Cukup</th><th>Tidak Bersih</th><th>Skor</th><th>Predikat</th><th>Rekomendasi</th></tr></thead>
+            <tbody id="sv-eval-area"></tbody>
+          </table>
+        </div>
+
+        <div class="eval-sub">Daftar Pelapor</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nama Pelapor</th><th>Jumlah Laporan</th><th>Laporan Terakhir</th></tr></thead>
+            <tbody id="sv-pelapor"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Daftar Laporan Kebersihan</h3>
+        <div class="panel-sub">Nama pelapor, waktu, area, dan kondisi yang dilaporkan.</div>
+
+        <div class="filter-bar">
+          <div>
+            <label for="sf-tgl">Tanggal (kosong = semua)</label>
+            <input type="date" id="sf-tgl" onchange="renderSupervisor()" />
+          </div>
+          <div>
+            <label for="sf-area">Area</label>
+            <select id="sf-area" onchange="renderSupervisor()">
+              <option value="">Semua area</option>
+              <option>Ruang Pelayanan</option>
+              <option>Ruang Tunggu</option>
+              <option>Ruang Kerja Pegawai</option>
+              <option>Toilet</option>
+              <option>Halaman/Taman</option>
+              <option>Tempat Parkir</option>
+              <option>Tempat Pengelolaan Sampah</option>
+            </select>
+          </div>
+          <div>
+            <label for="sf-kondisi">Kondisi</label>
+            <select id="sf-kondisi" onchange="renderSupervisor()">
+              <option value="">Semua kondisi</option>
+              <option>Bersih</option>
+              <option>Cukup Bersih</option>
+              <option>Tidak Bersih</option>
+            </select>
+          </div>
+          <div>
+            <label for="sf-cari">Cari Nama Pelapor</label>
+            <input type="text" id="sf-cari" placeholder="Ketik nama pelapor" oninput="renderSupervisor()" />
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div style="font-size:13.5px; color:var(--ink-soft);" id="sv-info"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn ghost" onclick="resetFilterSupervisor()">Reset Filter</button>
+            <button class="btn" onclick="exportCSVSupervisor()">Unduh CSV</button>
+            <button class="btn ghost" onclick="logoutSupervisor()">Keluar</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tanggal</th><th>Jam</th><th>Nama Pelapor</th><th>Area</th><th>Kondisi</th><th>Catatan</th></tr>
+            </thead>
+            <tbody id="sv-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="col">
+      <strong>SIAP-DUKCAPIL</strong>
+      <div>Dinas Kependudukan dan Pencatatan Sipil</div>
+      <div>Program Studi Administrasi Negara</div>
+    </div>
+    <div class="col">
+      <strong>Kontak</strong>
+      <div>📍 Kota Serang, Banten</div>
+      <div>📞 0838-9656-2123</div>
+    </div>
+    <div class="col">
+      <strong>Catatan</strong>
+      <div>Prototype akademik.</div>
+      <div>Data tersimpan di database & tersinkron real-time.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- Tabs ----------
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      if(btn.dataset.tab === 'dashboard') renderDashboard();
+      if(btn.dataset.tab === 'kepala') renderKepala();
+      if(btn.dataset.tab === 'pulang') renderPulang();
+      if(btn.dataset.tab === 'supervisor') renderSupervisor();
+    });
+  });
+
+  // ---------- Konfigurasi ----------
+  const BATAS_MASUK_DETIK = 7*3600 + 30*60;   // 07:30:00 — batas maksimal absen tepat waktu
+  const BATAS_PULANG_DETIK = 16*3600;         // 16:00:00 — jam pulang standar
+  const SV_PIN = '654321';                    // PIN demo Supervisor Office Boy (prototype, tidak aman untuk produksi)
+  const KEPALA_PIN = '123456';                // PIN demo Kepala Dinas (prototype, tidak aman untuk produksi)
+
+  // ---------- Helpers ----------
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => (
+      {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]
+    ));
+  }
+  function isoDate(d){ d = d || new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function timeStr(){ const d = new Date(); return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()); }
+  function detikSekarang(){ const d = new Date(); return d.getHours()*3600 + d.getMinutes()*60 + d.getSeconds(); }
+  function todayStr(){ return new Date().toLocaleDateString('id-ID'); }
+  function fmtDurasi(menit){
+    if(menit < 60) return menit + ' menit';
+    const j = Math.floor(menit/60), m = menit % 60;
+    return j + ' jam' + (m ? ' ' + m + ' menit' : '');
+  }
+  // Tanggal ISO dari record (mendukung data lama yang hanya punya "dd/mm/yyyy")
+  function recDate(r){
+    if(r.tgl) return r.tgl;
+    const p = String(r.tanggal || '').split(/[\/.\-]/);
+    if(p.length === 3 && p[2].length === 4) return p[2]+'-'+pad(p[1])+'-'+pad(p[0]);
+    return '';
+  }
+
+  // ---------- Clock + indikator batas 07:30 ----------
+  function tickClock(){
+    document.getElementById('clock').textContent = timeStr();
+    document.getElementById('clock2').textContent = timeStr();
+    const box = document.getElementById('cutoff');
+    const txt = document.getElementById('cutoff-text');
+    const d = detikSekarang();
+    if(d <= BATAS_MASUK_DETIK){
+      const sisa = Math.ceil((BATAS_MASUK_DETIK - d) / 60);
+      box.classList.remove('late');
+      txt.textContent = 'Batas absen masuk 07:30 — sisa ' + fmtDurasi(sisa) + ' (status: Hadir)';
+    } else {
+      box.classList.add('late');
+      txt.textContent = 'Sudah lewat batas 07:30 — absen masuk akan tercatat Terlambat';
+    }
+  }
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  // ---------- Storage helpers ----------
+  // =====================================================
+  //  DATABASE CLOUD (Firebase Realtime Database) + SINKRON REAL-TIME
+  //  Isi FIREBASE_URL agar data tersimpan di database & tampil otomatis
+  //  di semua perangkat (HP, laptop). Kosong = mode lokal (browser ini saja).
+  //  Contoh: 'https://siap-dukcapil-default-rtdb.asia-southeast1.firebasedatabase.app'
+  // =====================================================
+  const FIREBASE_URL = 'https://siapdukcapil-1f47d-default-rtdb.asia-southeast1.firebasedatabase.app';
+  const CLOUD = FIREBASE_URL.trim().replace(/\/+$/, '');
+  const NODE = { absensi_records:'absensi', kebersihan_records:'kebersihan' };
+  const CACHE = { absensi_records:[], kebersihan_records:[] };
+  const SYNCED = { absensi_records:{}, kebersihan_records:{} };   // id -> json terakhir yang ada di database
+
+  function stable(o){
+    if(Array.isArray(o)) return '[' + o.map(stable).join(',') + ']';
+    if(o && typeof o === 'object') return '{' + Object.keys(o).sort().map(k => JSON.stringify(k) + ':' + stable(o[k])).join(',') + '}';
+    return JSON.stringify(o);
+  }
+  function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function ensureMeta(key, r){
+    if(!r.ts) r.ts = 0;
+    if(!r.id){
+      // Absensi: 1 dokumen per NIP per hari (mencegah duplikat lintas perangkat)
+      r.id = key === 'absensi_records'
+        ? String(r.nip).replace(/[.#$\[\]\/\s]/g, '_') + '_' + (r.tgl || isoDate())
+        : newId();
+      if(!r.ts) r.ts = Date.now();
+    }
+  }
+  function normalize(key, arr){
+    if(key === 'kebersihan_records') arr.forEach(r => { if(r.kondisi === 'Perlu Dibersihkan') r.kondisi = 'Tidak Bersih'; });
+    arr.forEach(r => ensureMeta(key, r));
+    arr.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    return arr;
+  }
+  function loadData(key){ return CACHE[key]; }
+
+  function saveData(key, arr){
+    CACHE[key] = normalize(key, arr);
+    try{ localStorage.setItem(key, JSON.stringify(CACHE[key])); }catch(e){}
+    flushPending();
+  }
+
+  // ----- status koneksi -----
+  function setSync(state, detail){
+    const el = document.getElementById('sync-status');
+    if(!el) return;
+    const map = {
+      local:   ['#E0A030', 'Mode lokal (database belum dihubungkan)'],
+      online:  ['#52B788', 'Database terhubung — real-time'],
+      syncing: ['#5DA9E9', 'Menyinkronkan…'],
+      offline: ['#E8705F', 'Offline — data akan disinkronkan saat tersambung']
+    };
+    const m = map[state] || map.local;
+    el.innerHTML = '<i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:' + m[0] + ';margin-right:6px"></i>' + m[1] + (detail ? ' (' + esc(detail) + ')' : '');
+  }
+
+  // ----- kirim perubahan ke database -----
+  let flushing = false;
+  async function flushPending(){
+    if(!CLOUD || flushing) return;
+    flushing = true;
+    try{
+      for(const key of Object.keys(NODE)){
+        for(const r of CACHE[key]){
+          const js = stable(r);
+          if(SYNCED[key][r.id] === js) continue;
+          setSync('syncing');
+          const res = await fetch(CLOUD + '/' + NODE[key] + '/' + encodeURIComponent(r.id) + '.json', {
+            method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(r)
+          });
+          if(!res.ok) throw new Error('HTTP ' + res.status);
+          SYNCED[key][r.id] = js;
+        }
+      }
+      setSync('online');
+    }catch(e){ setSync('offline', e.message); }
+    flushing = false;
+  }
+
+  // ----- ambil data terbaru dari database -----
+  let pulling = false;
+  async function pullAll(){
+    if(!CLOUD || pulling) return;
+    pulling = true;
+    try{
+      let changed = false;
+      for(const key of Object.keys(NODE)){
+        const res = await fetch(CLOUD + '/' + NODE[key] + '.json', { cache:'no-store' });
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        const remote = (await res.json()) || {};
+        const remoteIds = Object.keys(remote);
+        const merged = [];
+        const newSynced = {};
+        remoteIds.forEach(id => {
+          const rr = remote[id]; if(!rr || typeof rr !== 'object') return;
+          rr.id = rr.id || id;
+          const rjs = stable(rr);
+          newSynced[rr.id] = rjs;
+          const local = CACHE[key].find(x => x.id === rr.id);
+          // perubahan lokal yang belum terkirim tetap dipertahankan
+          if(local && SYNCED[key][local.id] !== undefined && stable(local) !== SYNCED[key][local.id]) merged.push(local);
+          else merged.push(rr);
+        });
+        // data lokal yang belum pernah terkirim (mis. data lama) — ikut dikirim
+        CACHE[key].forEach(l => { if(SYNCED[key][l.id] === undefined && !newSynced[l.id]) merged.push(l); });
+        const before = stable(CACHE[key]);
+        SYNCED[key] = newSynced;
+        CACHE[key] = normalize(key, merged);
+        try{ localStorage.setItem(key, JSON.stringify(CACHE[key])); }catch(e){}
+        if(before !== stable(CACHE[key])) changed = true;
+      }
+      setSync('online');
+      if(changed) renderAll();
+    }catch(e){ setSync('offline', e.message); }
+    pulling = false;
+    flushPending();
+  }
+
+  // ----- real-time: dengarkan perubahan dari semua perangkat -----
+  let pullTimer = null;
+  function schedulePull(){ clearTimeout(pullTimer); pullTimer = setTimeout(pullAll, 150); }
+  function startRealtime(){
+    if(!CLOUD){ setSync('local'); return; }
+    pullAll();
+    try{
+      const es = new EventSource(CLOUD + '/.json');
+      es.addEventListener('put', schedulePull);
+      es.addEventListener('patch', schedulePull);
+      es.onerror = () => setSync('offline');
+    }catch(e){}
+    setInterval(pullAll, 20000);                       // cadangan bila streaming terputus
+    window.addEventListener('online', pullAll);
+    document.addEventListener('visibilitychange', () => { if(!document.hidden) pullAll(); });
+  }
+
+  function renderAll(){
+    renderAbsensi(); renderPulang(); renderKebersihan(); renderKepala(); renderSupervisor(); renderDashboard();
+  }
+
+  // muat cadangan lokal lebih dulu
+  Object.keys(NODE).forEach(k => {
+    let arr = [];
+    try{ arr = JSON.parse(localStorage.getItem(k)) || []; }catch(e){}
+    CACHE[k] = normalize(k, arr);
+  });
+
+  // ---------- Absensi Masuk ----------
+  let lastNip = '';
+  let lastPulangNip = '';
+
+  function jamToDetik(s){
+    const p = String(s || '').split(':').map(Number);
+    if(p.length < 2 || p.some(isNaN)) return 0;
+    return p[0]*3600 + p[1]*60 + (p[2] || 0);
+  }
+  function persen(a, b){ return b ? Math.round(a / b * 100) : 0; }
+  function unitList(){ return Array.from(document.querySelectorAll('#a-unit option')).map(o => o.textContent); }
+
+  function saveAbsensi(){
+    const nama = document.getElementById('a-nama').value.trim();
+    const nip = document.getElementById('a-nip').value.trim();
+    const unit = document.getElementById('a-unit').value;
+    const jenis = document.getElementById('a-status').value;
+    if(!nama || !nip){ alert('Mohon isi Nama Pegawai dan NIP.'); return; }
+
+    const data = loadData('absensi_records');
+    const hariIni = isoDate();
+    if(data.some(r => r.nip === nip && recDate(r) === hariIni)){
+      alert('NIP ini sudah melakukan absensi hari ini.');
+      return;
+    }
+
+    // Status ditentukan otomatis oleh sistem berdasarkan jam saat tombol ditekan
+    let status, ket = '';
+    if(jenis === 'Izin'){
+      status = 'Izin';
+    } else {
+      const d = detikSekarang();
+      if(d <= BATAS_MASUK_DETIK){
+        status = 'Hadir';
+      } else {
+        status = 'Terlambat';
+        ket = 'Terlambat ' + fmtDurasi(Math.ceil((d - BATAS_MASUK_DETIK) / 60));
+      }
+    }
+
+    const jam = timeStr();
+    data.unshift({ tanggal: todayStr(), tgl: hariIni, nama, nip, unit, jam, status, ket, jamPulang: '', ketPulang: '', durasi: 0 });
+    saveData('absensi_records', data);
+
+    lastNip = nip;
+    document.getElementById('a-nama').value = '';
+    document.getElementById('a-nip').value = '';
+
+    const msg = document.getElementById('a-msg');
+    msg.className = status === 'Terlambat' ? 'msg-late' : 'msg-ok';
+    msg.style.display = 'block';
+    msg.textContent = 'Absen masuk tercatat pukul ' + jam + ' WIB — ' + status + (ket ? ' (' + ket.replace('Terlambat ','') + ' setelah 07:30)' : '') + '.';
+
+    renderAbsensi();
+    renderPulang();
+  }
+
+  function badgeClass(status){
+    if(status === 'Hadir') return 'ok';
+    if(status === 'Terlambat') return 'warn';
+    return 'info';
+  }
+
+  function pulangCell(r){
+    if(r.status === 'Izin') return '—';
+    if(r.jamPulang) return esc(r.jamPulang);
+    return '<span class="badge info">Belum pulang</span>';
+  }
+  function ketGabung(r){ return [r.ket, r.ketPulang].filter(Boolean).join('; ') || '—'; }
+
+  // Tab absen masuk: menampilkan absensi SELURUH pegawai (terlihat oleh semua orang)
+  function renderAbsensi(){
+    const data = loadData('absensi_records');
+    const tbody = document.getElementById('absensi-table');
+    if(data.length === 0){
+      tbody.innerHTML = '<tr class="empty-row"><td colspan="6">Belum ada data absensi.</td></tr>';
+    } else {
+      tbody.innerHTML = data.map(r => `<tr>
+          <td>${esc(r.tanggal)}</td><td>${esc(r.nama)}</td><td>${esc(r.unit)}</td><td>${esc(r.jam)}</td><td>${pulangCell(r)}</td>
+          <td><span class="badge ${badgeClass(r.status)}">${esc(r.status)}</span>${r.ket ? `<span class="ket">${esc(r.ket)}</span>` : ''}</td>
+        </tr>`).join('');
+    }
+    document.getElementById('st-hadir').textContent = data.filter(r=>r.status==='Hadir').length;
+    document.getElementById('st-telat').textContent = data.filter(r=>r.status==='Terlambat').length;
+    document.getElementById('st-izin').textContent = data.filter(r=>r.status==='Izin').length;
+    document.getElementById('st-total').textContent = data.length;
+  }
+
+  // ---------- Absen Pulang ----------
+  function savePulang(){
+    const nip = document.getElementById('p-nip').value.trim();
+    if(!nip){ alert('Mohon isi NIP.'); return; }
+
+    const data = loadData('absensi_records');
+    const hariIni = isoDate();
+    const r = data.find(x => x.nip === nip && recDate(x) === hariIni);
+    if(!r){ alert('Belum ada data absen masuk hari ini untuk NIP ini. Silakan lakukan Absen Masuk terlebih dahulu.'); return; }
+    if(r.status === 'Izin'){ alert('Pegawai berstatus Izin tidak perlu melakukan absen pulang.'); return; }
+    if(r.jamPulang){ alert('NIP ini sudah absen pulang hari ini pukul ' + r.jamPulang + '.'); return; }
+
+    const d = detikSekarang();
+    r.jamPulang = timeStr();
+    r.ketPulang = d < BATAS_PULANG_DETIK ? 'Pulang lebih awal ' + fmtDurasi(Math.ceil((BATAS_PULANG_DETIK - d) / 60)) : '';
+    r.durasi = Math.max(0, Math.floor((d - jamToDetik(r.jam)) / 60));
+    saveData('absensi_records', data);
+
+    lastPulangNip = nip;
+    document.getElementById('p-nip').value = '';
+
+    const msg = document.getElementById('p-msg');
+    msg.className = r.ketPulang ? 'msg-late' : 'msg-ok';
+    msg.style.display = 'block';
+    msg.textContent = 'Absen pulang tercatat pukul ' + r.jamPulang + ' WIB — durasi kerja ' + fmtDurasi(r.durasi) + (r.ketPulang ? ' (' + r.ketPulang + ')' : '') + '.';
+
+    renderPulang();
+    renderAbsensi();
+  }
+
+  function renderPulang(){
+    const nip = document.getElementById('p-nip').value.trim() || lastPulangNip;
+    const all = loadData('absensi_records');
+    const data = nip ? all.filter(r => r.nip === nip) : [];
+    const today = data.find(r => recDate(r) === isoDate());
+
+    const info = document.getElementById('p-info');
+    if(!nip){
+      info.innerHTML = 'Masukkan NIP untuk menampilkan data absen masuk Anda hari ini.';
+    } else if(!today){
+      info.innerHTML = '<strong>Belum ada data absen masuk hari ini</strong> untuk NIP ini. Lakukan Absen Masuk terlebih dahulu.';
+    } else {
+      info.innerHTML = '<strong>Data Absen Masuk Hari Ini</strong><br>'
+        + 'Nama: ' + esc(today.nama) + '<br>'
+        + 'Unit: ' + esc(today.unit) + '<br>'
+        + 'Jam masuk: ' + esc(today.jam) + ' WIB — ' + esc(today.status) + '<br>'
+        + (today.status === 'Izin' ? 'Status Izin: tidak perlu absen pulang.'
+          : today.jamPulang ? 'Jam pulang: ' + esc(today.jamPulang) + ' WIB (sudah absen pulang)'
+          : 'Jam pulang: belum tercatat');
+    }
+
+    const tbody = document.getElementById('pulang-table');
+    if(all.length === 0){
+      tbody.innerHTML = '<tr class="empty-row"><td colspan="6">Belum ada data absensi.</td></tr>';
+    } else {
+      tbody.innerHTML = all.map(r => `<tr>
+          <td>${esc(r.tanggal)}</td><td>${esc(r.nama)}</td><td>${esc(r.jam)}</td><td>${pulangCell(r)}</td>
+          <td>${r.jamPulang ? esc(fmtDurasi(r.durasi || 0)) : '—'}</td><td>${esc(ketGabung(r))}</td>
+        </tr>`).join('');
+    }
+    const kerja = all.filter(r => r.status !== 'Izin');
+    document.getElementById('p-total').textContent = all.length;
+    document.getElementById('p-sudah').textContent = kerja.filter(r => r.jamPulang).length;
+    document.getElementById('p-belum').textContent = kerja.filter(r => !r.jamPulang).length;
+    document.getElementById('p-awal').textContent = kerja.filter(r => r.ketPulang).length;
+  }
+
+  // ---------- Kepala Dinas ----------
+  let kepalaLogin = false;
+  try{ kepalaLogin = sessionStorage.getItem('kepala_login') === '1'; }catch(e){}
+
+  function loginKepala(){
+    const pin = document.getElementById('kepala-pin').value;
+    if(pin !== KEPALA_PIN){ alert('PIN salah. Silakan coba lagi.'); return; }
+    kepalaLogin = true;
+    try{ sessionStorage.setItem('kepala_login','1'); }catch(e){}
+    document.getElementById('kepala-pin').value = '';
+    renderKepala();
+  }
+  function logoutKepala(){
+    kepalaLogin = false;
+    try{ sessionStorage.removeItem('kepala_login'); }catch(e){}
+    renderKepala();
+  }
+  document.getElementById('kepala-pin').addEventListener('keydown', e => { if(e.key === 'Enter') loginKepala(); });
+
+  function resetFilterKepala(){
+    document.getElementById('kf-tgl').value = '';
+    document.getElementById('kf-unit').value = '';
+    document.getElementById('kf-status').value = '';
+    document.getElementById('kf-cari').value = '';
+    renderKepala();
+  }
+
+  function filteredKepala(){
+    const tgl = document.getElementById('kf-tgl').value;
+    const unit = document.getElementById('kf-unit').value;
+    const status = document.getElementById('kf-status').value;
+    const q = document.getElementById('kf-cari').value.trim().toLowerCase();
+    return loadData('absensi_records').filter(r =>
+      (!tgl || recDate(r) === tgl) &&
+      (!unit || r.unit === unit) &&
+      (!status || r.status === status) &&
+      (!q || String(r.nama).toLowerCase().includes(q) || String(r.nip).toLowerCase().includes(q))
+    );
+  }
+
+  function predikatDisiplin(p){
+    if(p >= 90) return { t:'Baik', c:'ok' };
+    if(p >= 75) return { t:'Cukup', c:'warn' };
+    return { t:'Perlu Pembinaan', c:'bad' };
+  }
+
+  function renderKepala(){
+    document.getElementById('kepala-login').style.display = kepalaLogin ? 'none' : 'block';
+    document.getElementById('kepala-panel').style.display = kepalaLogin ? 'block' : 'none';
+    document.getElementById('role-chip').style.display = kepalaLogin ? 'inline-block' : 'none';
+    if(!kepalaLogin) return;
+
+    const all = loadData('absensi_records');
+    const data = filteredKepala();
+    const tbody = document.getElementById('kepala-table');
+    if(data.length === 0){
+      tbody.innerHTML = '<tr class="empty-row"><td colspan="8">Tidak ada data absensi yang sesuai.</td></tr>';
+    } else {
+      tbody.innerHTML = data.map(r => `<tr>
+          <td>${esc(r.tanggal)}</td><td>${esc(r.nama)}</td><td>${esc(r.nip)}</td><td>${esc(r.unit)}</td><td>${esc(r.jam)}</td>
+          <td>${pulangCell(r)}</td>
+          <td><span class="badge ${badgeClass(r.status)}">${esc(r.status)}</span></td>
+          <td>${esc(ketGabung(r))}</td>
+        </tr>`).join('');
+    }
+    document.getElementById('kp-hadir').textContent = data.filter(r=>r.status==='Hadir').length;
+    document.getElementById('kp-telat').textContent = data.filter(r=>r.status==='Terlambat').length;
+    document.getElementById('kp-izin').textContent = data.filter(r=>r.status==='Izin').length;
+    document.getElementById('kp-pulang').textContent = data.filter(r=>r.jamPulang).length;
+    document.getElementById('kp-total').textContent = data.length;
+    document.getElementById('kp-info').textContent = 'Menampilkan ' + data.length + ' dari ' + all.length + ' data absensi.';
+
+    renderEvaluasiKepala(all);
+  }
+
+  function renderEvaluasiKepala(all){
+    const masuk = all.filter(r => r.status !== 'Izin');
+    const nTelat = masuk.filter(r => r.status === 'Terlambat').length;
+    const nTepat = masuk.length - nTelat;
+    const nPulang = masuk.filter(r => r.jamPulang).length;
+    const pTepat = persen(nTepat, masuk.length);
+    const pPulang = persen(nPulang, masuk.length);
+    const pred = predikatDisiplin(pTepat);
+
+    document.getElementById('ev-pct').textContent = masuk.length ? pTepat + '%' : '–';
+    document.getElementById('ev-pulang').textContent = masuk.length ? pPulang + '%' : '–';
+    document.getElementById('ev-pred').innerHTML = masuk.length ? `<span class="badge ${pred.c}">${pred.t}</span>` : '';
+
+    // Per unit
+    let worst = '', worstN = 0;
+    document.getElementById('ev-unit').innerHTML = unitList().map(u => {
+      const rows = all.filter(r => r.unit === u);
+      const h = rows.filter(r => r.status === 'Hadir').length;
+      const t = rows.filter(r => r.status === 'Terlambat').length;
+      const iz = rows.filter(r => r.status === 'Izin').length;
+      if(t > worstN){ worstN = t; worst = u; }
+      if(h + t === 0){
+        return `<tr><td>${esc(u)}</td><td>0</td><td>0</td><td>0</td><td>${iz}</td><td>—</td><td><span class="badge info">Belum ada data</span></td></tr>`;
+      }
+      const p = persen(h, h + t), pr = predikatDisiplin(p);
+      return `<tr><td>${esc(u)}</td><td>${h + t}</td><td>${h}</td><td>${t}</td><td>${iz}</td><td>${p}%</td><td><span class="badge ${pr.c}">${pr.t}</span></td></tr>`;
+    }).join('');
+
+    // Teks evaluasi
+    let txt;
+    if(!masuk.length){
+      txt = 'Belum ada data absen masuk untuk dievaluasi.';
+    } else {
+      txt = `Dari ${masuk.length} absen masuk, <strong>${pTepat}%</strong> tepat waktu — tingkat kedisiplinan <strong>${pred.t}</strong>. `;
+      txt += nTelat ? `Tercatat ${nTelat} keterlambatan${worst ? ', terbanyak pada unit ' + esc(worst) : ''}. ` : 'Tidak ada keterlambatan. ';
+      txt += `Absen pulang sudah tercatat pada ${pPulang}% pegawai yang masuk. `;
+      txt += pTepat >= 90 ? 'Pertahankan kedisiplinan pegawai.'
+           : pTepat >= 75 ? 'Disarankan memberi pengingat kepada pegawai yang sering terlambat.'
+           : 'Disarankan pembinaan kedisiplinan secara langsung.';
+    }
+    document.getElementById('ev-text').innerHTML = txt;
+
+    // Keterlambatan terbanyak
+    const map = {};
+    masuk.filter(r => r.status === 'Terlambat').forEach(r => {
+      const k = r.nip;
+      if(!map[k]) map[k] = { nama: r.nama, unit: r.unit, n: 0 };
+      map[k].n++;
+    });
+    const late = Object.values(map).sort((a,b) => b.n - a.n).slice(0, 5);
+    document.getElementById('ev-late').innerHTML = late.length
+      ? late.map(x => `<div class="mini-row"><span class="nm">${esc(x.nama)}</span><span class="dt">${esc(x.unit)}</span><span class="badge warn">${x.n}× terlambat</span></div>`).join('')
+      : '<div class="mini-empty">Belum ada keterlambatan tercatat.</div>';
+
+    // Belum pulang hari ini
+    const hariIni = isoDate();
+    const belum = all.filter(r => recDate(r) === hariIni && r.status !== 'Izin' && !r.jamPulang);
+    document.getElementById('ev-belum').innerHTML = belum.length
+      ? belum.map(r => `<div class="mini-row"><span class="nm">${esc(r.nama)}</span><span class="dt">Masuk ${esc(r.jam)} · ${esc(r.unit)}</span></div>`).join('')
+      : '<div class="mini-empty">Tidak ada (atau belum ada absen masuk hari ini).</div>';
+  }
+
+  function csvCell(v){
+    v = String(v == null ? '' : v);
+    if(/^\d{6,}$/.test(v)) return '="' + v + '"';              // NIP: jaga agar tidak jadi notasi ilmiah di Excel
+    if(/^[=+\-@\t\r]/.test(v)) v = "'" + v;                     // cegah CSV injection
+    return '"' + v.replace(/"/g, '""') + '"';
+  }
+  function downloadCSV(rows, filename){
+    const csv = '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
+    a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function exportCSV(){
+    const data = filteredKepala();
+    if(data.length === 0){ alert('Tidak ada data untuk diunduh.'); return; }
+    const rows = [['Tanggal','Nama','NIP','Unit Kerja','Jam Masuk','Jam Pulang','Durasi Kerja','Status','Keterangan']];
+    data.forEach(r => rows.push([r.tanggal, r.nama, r.nip, r.unit, r.jam, r.jamPulang || '', r.jamPulang ? fmtDurasi(r.durasi || 0) : '', r.status, ketGabung(r) === '—' ? '' : ketGabung(r)]));
+    downloadCSV(rows, 'rekap-absensi-' + isoDate() + '.csv');
+  }
+
+  // ---------- Kebersihan ----------
+  const SKOR_KONDISI = { 'Bersih':100, 'Cukup Bersih':60, 'Tidak Bersih':25 };
+
+  function saveKebersihan(){
+    const area = document.getElementById('k-area').value;
+    const kondisi = document.getElementById('k-kondisi').value;
+    const petugas = document.getElementById('k-petugas').value.trim();
+    const catatan = document.getElementById('k-catatan').value.trim();
+    if(!petugas){ alert('Mohon isi Nama Pelapor.'); return; }
+
+    const rec = { tanggal: todayStr(), tgl: isoDate(), jam: timeStr(), area, kondisi, petugas, catatan };
+    const data = loadData('kebersihan_records');
+    data.unshift(rec);
+    saveData('kebersihan_records', data);
+
+    document.getElementById('k-petugas').value = '';
+    document.getElementById('k-catatan').value = '';
+    const msg = document.getElementById('k-msg');
+    msg.className = 'msg-ok';
+    msg.style.display = 'block';
+    msg.textContent = 'Laporan kebersihan ' + area + ' (' + kondisi + ') tercatat pukul ' + rec.jam + ' WIB.';
+    renderKebersihan();
+  }
+
+  function kondisiBadge(kondisi){
+    if(kondisi === 'Bersih') return 'ok';
+    if(kondisi === 'Cukup Bersih') return 'warn';
+    return 'bad';
+  }
+
+  function renderKebersihan(){
+    const data = loadData('kebersihan_records');
+    const tbody = document.getElementById('kebersihan-table');
+    if(data.length === 0){
+      tbody.innerHTML = '<tr class="empty-row"><td colspan="5">Belum ada data pemeriksaan.</td></tr>';
+    } else {
+      tbody.innerHTML = data.map(r => `<tr>
+          <td>${esc(r.tanggal)}</td><td>${esc(r.jam || '—')}</td><td>${esc(r.area)}</td>
+          <td><span class="badge ${kondisiBadge(r.kondisi)}">${esc(r.kondisi)}</span></td>
+          <td>${esc(r.catatan || '—')}</td>
+        </tr>`).join('');
+    }
+    document.getElementById('st-bersih').textContent = data.filter(r=>r.kondisi==='Bersih').length;
+    document.getElementById('st-cukup').textContent = data.filter(r=>r.kondisi==='Cukup Bersih').length;
+    document.getElementById('st-perlu').textContent = data.filter(r=>r.kondisi==='Tidak Bersih').length;
+    document.getElementById('st-periksa').textContent = data.length;
+  }
+
+  // ---------- Dashboard ----------
+  function renderDashboard(){
+    const abs = loadData('absensi_records');
+    const keb = loadData('kebersihan_records');
+
+    const nHadir = abs.filter(r=>r.status==='Hadir').length;
+    const nTelat = abs.filter(r=>r.status==='Terlambat').length;
+    const nIzin  = abs.filter(r=>r.status==='Izin').length;
+    document.getElementById('d-hadir').textContent = nHadir;
+    document.getElementById('d-telat').textContent = nTelat;
+    document.getElementById('d-periksa').textContent = keb.length;
+
+    const bersihCount = keb.filter(r=>r.kondisi==='Bersih').length;
+    const pct = keb.length ? Math.round((bersihCount / keb.length) * 100) : 0;
+    document.getElementById('d-bersih').textContent = pct + '%';
+
+    // Komposisi kehadiran
+    const total = abs.length;
+    const seg = [
+      {n:'Hadir', v:nHadir, c:'#2F7D5A'},
+      {n:'Terlambat', v:nTelat, c:'#E0A030'},
+      {n:'Izin', v:nIzin, c:'#5DA9E9'}
+    ];
+    document.getElementById('d-stack').innerHTML = total
+      ? seg.map(s=>`<span style="width:${s.v/total*100}%;background:${s.c}" title="${s.n}: ${s.v}"></span>`).join('')
+      : '';
+    document.getElementById('d-legend').innerHTML = total
+      ? seg.map(s=>`<div><i style="background:${s.c}"></i>${s.n}: <strong>${s.v}</strong> (${Math.round(s.v/total*100)}%)</div>`).join('')
+      : '<div class="note" style="margin:0;width:100%;">Belum ada data absensi.</div>';
+
+    // Absensi per unit
+    const units = Array.from(document.querySelectorAll('#a-unit option')).map(o=>o.textContent);
+    const counts = units.map(u => abs.filter(r=>r.unit===u).length);
+    const max = Math.max(1, ...counts);
+    document.getElementById('unit-list').innerHTML = units.map((u,i)=>`<div class="indicator-row">
+        <div class="area-name wide">${esc(u)}</div>
+        <div class="bar"><span class="b-unit" style="width:${counts[i]/max*100}%"></span></div>
+        <div class="pct" style="width:36px">${counts[i]}</div>
+      </div>`).join('');
+
+    // Kebersihan
+    const areas = ['Ruang Pelayanan','Ruang Tunggu','Ruang Kerja Pegawai','Toilet','Halaman/Taman','Tempat Parkir','Tempat Pengelolaan Sampah'];
+    const list = document.getElementById('indicator-list');
+
+    const latestByArea = {};
+    keb.forEach(r=>{ if(!latestByArea[r.area]) latestByArea[r.area] = r.kondisi; });
+
+    const withData = areas.filter(a => latestByArea[a]);
+    if(withData.length === 0){
+      list.innerHTML = '<div class="note" style="margin-top:0;">Belum ada data pemeriksaan.</div>';
+      return;
+    }
+
+    const kondisiToPct = { 'Bersih':100, 'Cukup Bersih':60, 'Tidak Bersih':25 };
+    const kondisiCls = { 'Bersih':'b-ok', 'Cukup Bersih':'b-warn', 'Tidak Bersih':'b-bad' };
+    const kondisiClr = { 'Bersih':'#2F7D5A', 'Cukup Bersih':'#B07A1E', 'Tidak Bersih':'#C0392B' };
+    list.innerHTML = withData.map(a=>{
+      const k = latestByArea[a];
+      const p = kondisiToPct[k] || 0;
+      return `<div class="indicator-row">
+        <div class="area-name">${esc(a)}</div>
+        <div class="bar"><span class="${kondisiCls[k]||'b-ok'}" style="width:${p}%"></span></div>
+        <div class="pct" style="color:${kondisiClr[k]||'inherit'}">${esc(k)}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // ---------- Supervisor Office Boy ----------
+  let svLogin = false;
+  try{ svLogin = sessionStorage.getItem('sv_login') === '1'; }catch(e){}
+
+  function loginSupervisor(){
+    const pin = document.getElementById('sv-pin').value;
+    if(pin !== SV_PIN){ alert('PIN salah. Silakan coba lagi.'); return; }
+    svLogin = true;
+    try{ sessionStorage.setItem('sv_login','1'); }catch(e){}
+    document.getElementById('sv-pin').value = '';
+    renderSupervisor();
+  }
+  function logoutSupervisor(){
+    svLogin = false;
+    try{ sessionStorage.removeItem('sv_login'); }catch(e){}
+    renderSupervisor();
+  }
+  document.getElementById('sv-pin').addEventListener('keydown', e => { if(e.key === 'Enter') loginSupervisor(); });
+
+  function resetFilterSupervisor(){
+    ['sf-tgl','sf-area','sf-kondisi','sf-cari'].forEach(id => document.getElementById(id).value = '');
+    renderSupervisor();
+  }
+
+  function filteredSupervisor(){
+    const tgl = document.getElementById('sf-tgl').value;
+    const area = document.getElementById('sf-area').value;
+    const kondisi = document.getElementById('sf-kondisi').value;
+    const q = document.getElementById('sf-cari').value.trim().toLowerCase();
+    return loadData('kebersihan_records').filter(r =>
+      (!tgl || recDate(r) === tgl) &&
+      (!area || r.area === area) &&
+      (!kondisi || r.kondisi === kondisi) &&
+      (!q || String(r.petugas).toLowerCase().includes(q))
+    );
+  }
+
+  function predikatBersih(skor){
+    if(skor >= 85) return { t:'Baik', c:'ok', rek:'Pertahankan kualitas kebersihan.' };
+    if(skor >= 60) return { t:'Cukup', c:'warn', rek:'Tingkatkan frekuensi pembersihan.' };
+    return { t:'Perlu Tindakan', c:'bad', rek:'Segera bersihkan dan lakukan tindak lanjut.' };
+  }
+
+  function renderSupervisor(){
+    document.getElementById('sv-login').style.display = svLogin ? 'none' : 'block';
+    document.getElementById('sv-panel').style.display = svLogin ? 'block' : 'none';
+    document.getElementById('sv-chip').style.display = svLogin ? 'inline-block' : 'none';
+    if(!svLogin) return;
+
+    const all = loadData('kebersihan_records');
+    const data = filteredSupervisor();
+
+    // Daftar laporan (nama pelapor)
+    const tbody = document.getElementById('sv-table');
+    tbody.innerHTML = data.length === 0
+      ? '<tr class="empty-row"><td colspan="6">Tidak ada laporan yang sesuai.</td></tr>'
+      : data.map(r => `<tr>
+          <td>${esc(r.tanggal)}</td><td>${esc(r.jam || '—')}</td><td>${esc(r.petugas)}</td><td>${esc(r.area)}</td>
+          <td><span class="badge ${kondisiBadge(r.kondisi)}">${esc(r.kondisi)}</span></td><td>${esc(r.catatan || '—')}</td>
+        </tr>`).join('');
+    document.getElementById('sv-bersih').textContent = data.filter(r=>r.kondisi==='Bersih').length;
+    document.getElementById('sv-cukup').textContent = data.filter(r=>r.kondisi==='Cukup Bersih').length;
+    document.getElementById('sv-tidak').textContent = data.filter(r=>r.kondisi==='Tidak Bersih').length;
+    document.getElementById('sv-total').textContent = data.length;
+    document.getElementById('sv-info').textContent = 'Menampilkan ' + data.length + ' dari ' + all.length + ' laporan.';
+
+    // Evaluasi (seluruh data)
+    const areas = Array.from(document.querySelectorAll('#k-area option')).map(o => o.textContent);
+    const skorAll = all.length ? Math.round(all.reduce((s, r) => s + (SKOR_KONDISI[r.kondisi] || 0), 0) / all.length) : 0;
+    const pBersih = persen(all.filter(r => r.kondisi === 'Bersih').length, all.length);
+    const pred = predikatBersih(skorAll);
+    document.getElementById('sv-skor').textContent = all.length ? skorAll : '–';
+    document.getElementById('sv-pct').textContent = all.length ? pBersih + '%' : '–';
+    document.getElementById('sv-pred').innerHTML = all.length ? `<span class="badge ${pred.c}">${pred.t}</span>` : '';
+
+    const perhatian = [], kosong = [];
+    document.getElementById('sv-eval-area').innerHTML = areas.map(a => {
+      const rows = all.filter(r => r.area === a);
+      if(!rows.length){
+        kosong.push(a);
+        return `<tr><td>${esc(a)}</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td><td><span class="badge info">Belum dilaporkan</span></td><td>Lakukan pemeriksaan area ini.</td></tr>`;
+      }
+      const b = rows.filter(r => r.kondisi === 'Bersih').length;
+      const c = rows.filter(r => r.kondisi === 'Cukup Bersih').length;
+      const t = rows.filter(r => r.kondisi === 'Tidak Bersih').length;
+      const skor = Math.round(rows.reduce((s, r) => s + (SKOR_KONDISI[r.kondisi] || 0), 0) / rows.length);
+      const pr = predikatBersih(skor);
+      if(skor < 60) perhatian.push(a);
+      return `<tr><td>${esc(a)}</td><td>${rows.length}</td><td>${b}</td><td>${c}</td><td>${t}</td><td>${skor}</td><td><span class="badge ${pr.c}">${pr.t}</span></td><td>${esc(pr.rek)}</td></tr>`;
+    }).join('');
+
+    let txt;
+    if(!all.length){
+      txt = 'Belum ada laporan kebersihan untuk dievaluasi.';
+    } else {
+      txt = `Dari ${all.length} laporan, skor kebersihan rata-rata <strong>${skorAll}</strong> (<strong>${pred.t}</strong>); ${pBersih}% laporan berkondisi Bersih. `;
+      txt += perhatian.length ? `Area yang perlu perhatian: <strong>${perhatian.map(esc).join(', ')}</strong>. ` : 'Tidak ada area dengan skor rendah. ';
+      if(kosong.length) txt += `Belum pernah dilaporkan: ${kosong.map(esc).join(', ')}.`;
+    }
+    document.getElementById('sv-text').innerHTML = txt;
+
+    // Daftar pelapor (data terbaru ada di urutan pertama)
+    const map = {};
+    all.forEach(r => {
+      const k = String(r.petugas).trim().toLowerCase();
+      if(!map[k]) map[k] = { nama: r.petugas, n: 0, last: r.tanggal + (r.jam ? ' ' + r.jam : '') };
+      map[k].n++;
+    });
+    const list = Object.values(map).sort((a, b) => b.n - a.n);
+    document.getElementById('sv-pelapor').innerHTML = list.length
+      ? list.map(x => `<tr><td>${esc(x.nama)}</td><td>${x.n}</td><td>${esc(x.last)}</td></tr>`).join('')
+      : '<tr class="empty-row"><td colspan="3">Belum ada pelapor.</td></tr>';
+  }
+
+  function exportCSVSupervisor(){
+    const data = filteredSupervisor();
+    if(data.length === 0){ alert('Tidak ada data untuk diunduh.'); return; }
+    const rows = [['Tanggal','Jam','Nama Pelapor','Area','Kondisi','Catatan']];
+    data.forEach(r => rows.push([r.tanggal, r.jam || '', r.petugas, r.area, r.kondisi, r.catatan || '']));
+    downloadCSV(rows, 'laporan-kebersihan-' + isoDate() + '.csv');
+  }
+
+  // ---------- Login akun ----------
+  const AKUN_EMAIL = 'siapdukcapil@gmail.com';
+  const AKUN_PASS  = '88888888';
+
+  function isLoggedIn(){
+    try{ return sessionStorage.getItem('app_login') === '1'; }catch(e){ return false; }
+  }
+  function applyLoginState(){
+    document.body.classList.toggle('locked', !isLoggedIn());
+  }
+  function doLogin(){
+    const email = document.getElementById('login-email').value.trim().toLowerCase();
+    const pass = document.getElementById('login-pass').value;
+    const err = document.getElementById('login-error');
+    if(!email || !pass){
+      err.textContent = 'Mohon isi email dan password.'; err.style.display = 'block'; return;
+    }
+    if(email !== AKUN_EMAIL || pass !== AKUN_PASS){
+      err.textContent = 'Email atau password salah.'; err.style.display = 'block'; return;
+    }
+    err.style.display = 'none';
+    try{ sessionStorage.setItem('app_login','1'); }catch(e){}
+    document.getElementById('login-pass').value = '';
+    applyLoginState();
+    window.scrollTo(0,0);
+  }
+  function doLogout(){
+    try{ sessionStorage.removeItem('app_login'); sessionStorage.removeItem('kepala_login'); sessionStorage.removeItem('sv_login'); }catch(e){}
+    kepalaLogin = false;
+    svLogin = false;
+    renderKepala();
+    renderSupervisor();
+    applyLoginState();
+  }
+  function togglePw(){
+    const i = document.getElementById('login-pass');
+    const show = i.type === 'password';
+    i.type = show ? 'text' : 'password';
+    document.getElementById('pw-toggle').textContent = show ? 'Sembunyikan' : 'Tampilkan';
+  }
+  ['login-email','login-pass'].forEach(id=>{
+    document.getElementById(id).addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+  });
+
+  // ---------- Init ----------
+  renderAbsensi();
+  renderPulang();
+  renderKebersihan();
+  renderKepala();
+  renderSupervisor();
+  applyLoginState();
+  startRealtime();
+</script>
+
+</body>
+</html>
